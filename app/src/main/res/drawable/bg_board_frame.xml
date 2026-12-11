@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 棋盘外框：深槽 + 青蓝发光边，让棋盘从背景中"凸"出来 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 外层柔光 -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#1F5EC8F0" />
+            <corners android:radius="14dp" />
+        </shape>
+    </item>
+    <!-- 边框 -->
+    <item
+        android:bottom="2dp"
+        android:left="2dp"
+        android:right="2dp"
+        android:top="2dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#0A0F19" />
+            <corners android:radius="12dp" />
+            <stroke android:width="2dp" android:color="#995EC8F0" />
+        </shape>
+    </item>
+</layer-list>

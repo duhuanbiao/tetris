@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 方向键：深色玻璃质感，青蓝描边 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#0DFFFFFF" />
+            <corners android:radius="18dp" />
+            <stroke android:width="1.5dp" android:color="#4D5EC8F0" />
+        </shape>
+    </item>
+    <item android:bottom="3dp" android:left="3dp" android:right="3dp" android:top="3dp">
+        <shape android:shape="rectangle">
+            <gradient android:startColor="#1F3A5A80" android:endColor="#0D16233A"
+                android:angle="270" />
+            <corners android:radius="16dp" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 快速下落：双层向下箭头（表示"加速冲到底"） -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="56dp" android:height="56dp"
+    android:viewportWidth="56" android:viewportHeight="56">
+    <!-- 上层小箭头 -->
+    <path android:pathData="M20,10 L28,18 L36,10 L36,15 L28,23 L20,15 Z"
+        android:fillColor="#FF000000" android:fillAlpha="0.55" />
+    <!-- 主箭头 -->
+    <path android:pathData="M20,24 L28,32 L36,24 L36,29 L28,37 L20,29 Z"
+        android:fillColor="#FF000000" android:fillAlpha="0.8" />
+    <!-- 底部箭头（最实） -->
+    <path android:pathData="M20,38 L28,46 L36,38 L36,43 L28,51 L20,43 Z"
+        android:fillColor="#FF000000" />
+</vector>

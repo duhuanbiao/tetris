@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 旋转：由 4 个小方块组成的旋转矩阵 + 方向弧 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="56dp" android:height="56dp"
+    android:viewportWidth="56" android:viewportHeight="56">
+    <!-- 四个小方块排成 L 形，表示待旋转的形状 -->
+    <path android:pathData="M16,18 h9 v9 h-9 z" android:fillColor="#FF000000" />
+    <path android:pathData="M27,18 h9 v9 h-9 z" android:fillColor="#FF000000" />
+    <path android:pathData="M16,29 h9 v9 h-9 z" android:fillColor="#FF000000" />
+
+    <!-- 旋转方向弧线 -->
+    <path android:pathData="M43,15 A17,17 0 1,1 30,8.6"
+        android:strokeWidth="3.6" android:strokeColor="#FF000000"
+        android:fillColor="#00000000"
+        android:strokeLineCap="round" />
+    <!-- 箭头尖 -->
+    <path android:pathData="M38,12 L45,10 L45,17 Z" android:fillColor="#FF000000" />
+</vector>

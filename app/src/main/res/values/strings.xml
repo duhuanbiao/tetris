@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">俄罗斯方块</string>
+
+    <string name="label_score">分数</string>
+    <string name="label_lines">行数</string>
+    <string name="label_games">本局</string>
+    <string name="label_best">最高</string>
+    <string name="label_best_short">最高分</string>
+    <string name="label_next">下一个</string>
+    <string name="label_speed">速度</string>
+    <string name="label_slow">慢</string>
+    <string name="label_fast">快</string>
+
+    <string name="btn_start">开始游戏</string>
+    <string name="hint_controls">左右键移动 · 下键快速下落 · 长按可连续操作</string>
+
+    <string name="cd_sound">音效开关</string>
+    <string name="cd_vibrate">震动开关</string>
+    <string name="cd_pause">暂停</string>
+    <string name="cd_left">左移</string>
+    <string name="cd_right">右移</string>
+    <string name="cd_rotate">旋转</string>
+    <string name="cd_down">向下加速</string>
+</resources>

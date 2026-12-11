@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 左移：实心箭头 + 拖尾方块，游戏感更强 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="52dp" android:height="52dp"
+    android:viewportWidth="52" android:viewportHeight="52">
+    <!-- 拖尾小方块 -->
+    <path android:pathData="M34,19 h8 v6 h-8 z" android:fillColor="#FF000000" />
+    <path android:pathData="M34,29 h12 v6 h-12 z" android:fillColor="#FF000000" />
+    <!-- 主箭头 -->
+    <path android:pathData="M10,27 L27,11 L27,19 L33,19 L33,35 L27,35 L27,43 Z"
+        android:fillColor="#FF000000" />
+</vector>
