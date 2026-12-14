@@ -9,7 +9,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:paddingBottom="186dp">
+        android:paddingBottom="200dp">
 
         <!-- 顶部：分数 + 工具按钮 -->
         <LinearLayout
@@ -255,49 +255,49 @@
         <!-- ── 底部按钮：左/右在上，下键居中横跨，旋转在右 ── -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="186dp"
+            android:layout_height="200dp"
             android:layout_gravity="bottom"
             android:orientation="horizontal"
             android:gravity="center_vertical"
             android:paddingStart="17dp"
             android:paddingEnd="117dp"
-            android:paddingTop="10dp"
-            android:paddingBottom="18dp">
+            android:paddingTop="6dp"
+            android:paddingBottom="30dp">
 
-            <!-- 方向键组：整行居中，与棋盘中轴对齐 -->
-            <LinearLayout
+            <!-- 方向键组：三键成椭圆轮廓，与棋盘中轴对齐 -->
+            <FrameLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical"
-                android:gravity="center_horizontal">
+                android:layout_weight="1">
 
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                <FrameLayout
+                    android:layout_width="224dp"
+                    android:layout_height="132dp"
+                    android:layout_gravity="center_horizontal">
 
                     <ImageButton
                         android:id="@+id/btnLeft"
-                        style="@style/PadKeyCircleFixed"
+                        style="@style/PadKeyCircleBig"
+                        android:layout_gravity="start|top"
                         android:src="@drawable/ic_arrow_left"
                         android:contentDescription="@string/cd_left" />
 
                     <ImageButton
                         android:id="@+id/btnRight"
-                        style="@style/PadKeyCircleFixed"
-                        android:layout_marginStart="12dp"
+                        style="@style/PadKeyCircleBig"
+                        android:layout_gravity="end|top"
                         android:src="@drawable/ic_arrow_right"
                         android:contentDescription="@string/cd_right" />
-                </LinearLayout>
 
-                <ImageButton
-                    android:id="@+id/btnDown"
-                    style="@style/PadKeyDownSmall"
-                    android:layout_marginTop="8dp"
-                    android:src="@drawable/ic_arrow_down"
-                    android:contentDescription="@string/cd_down" />
-            </LinearLayout>
+                    <ImageButton
+                        android:id="@+id/btnDown"
+                        style="@style/PadKeyDownEllipse"
+                        android:layout_gravity="center_horizontal|bottom"
+                        android:layout_marginBottom="6dp"
+                        android:src="@drawable/ic_arrow_down"
+                        android:contentDescription="@string/cd_down" />
+                </FrameLayout>
+            </FrameLayout>
 
         </LinearLayout>
 
