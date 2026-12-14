@@ -1,14 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 按下：青色发光 -->
+<!-- 方向键：按下状态，整体陷入、暗底加深 -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 深色凹槽（比正常更暗，形成凹陷错觉） -->
     <item>
         <shape android:shape="oval">
-            <solid android:color="#5EC8F0" />
+            <gradient
+                android:startColor="#060A10"
+                android:endColor="#0D1622"
+                android:angle="270" />
         </shape>
     </item>
-    <item android:bottom="2dp" android:left="2dp" android:right="2dp" android:top="2dp">
+    <!-- 内圈：主体缩小并下沉，边缘留出凹陷缝隙 -->
+    <item android:bottom="5dp" android:left="7dp" android:right="7dp" android:top="11dp">
         <shape android:shape="oval">
-            <solid android:color="#3A8FB5" />
+            <gradient
+                android:startColor="#233047"
+                android:centerColor="#18222F"
+                android:endColor="#0F1722"
+                android:angle="270" />
+            <stroke android:width="2dp" android:color="#D05EC8F0" />
+        </shape>
+    </item>
+    <!-- 顶部微弱高光 -->
+    <item android:bottom="48dp" android:left="30dp" android:right="30dp" android:top="22dp">
+        <shape android:shape="oval">
+            <solid android:color="#125EC8F0" />
         </shape>
     </item>
 </layer-list>

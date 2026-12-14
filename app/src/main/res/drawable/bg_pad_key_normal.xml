@@ -1,21 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 方向键：深色玻璃圆形按键 -->
+<!-- 方向键：立体圆钮，默认凸起 -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- 外圈微光 -->
+    <!-- 底部投影：营造浮起感 -->
     <item>
         <shape android:shape="oval">
-            <solid android:color="#1F5EC8F0" />
+            <solid android:color="#55000000" />
         </shape>
     </item>
-    <!-- 主体 -->
-    <item android:bottom="3dp" android:left="3dp" android:right="3dp" android:top="3dp">
+    <!-- 外圈光晕 -->
+    <item android:bottom="5dp" android:left="1dp" android:right="1dp" android:top="1dp">
+        <shape android:shape="oval">
+            <solid android:color="#2A5EC8F0" />
+        </shape>
+    </item>
+    <!-- 主体：上亮下暗，模拟顶光照射 -->
+    <item android:bottom="7dp" android:left="3dp" android:right="3dp" android:top="3dp">
         <shape android:shape="oval">
             <gradient
-                android:startColor="#26374F"
-                android:centerColor="#1B2738"
-                android:endColor="#141D2C"
+                android:startColor="#354B68"
+                android:centerColor="#1F2C3E"
+                android:endColor="#131C29"
                 android:angle="270" />
-            <stroke android:width="2dp" android:color="#805EC8F0" />
+            <stroke android:width="2dp" android:color="#905EC8F0" />
+        </shape>
+    </item>
+    <!-- 顶部高光条 -->
+    <item android:bottom="40dp" android:left="20dp" android:right="20dp" android:top="12dp">
+        <shape android:shape="oval">
+            <gradient
+                android:startColor="#30FFFFFF"
+                android:endColor="#00FFFFFF"
+                android:angle="270" />
         </shape>
     </item>
 </layer-list>

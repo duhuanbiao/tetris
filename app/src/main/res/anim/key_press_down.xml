@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 按下：缩小并下沉，模拟物理按压 -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fillAfter="true"
+    android:duration="70"
+    android:interpolator="@android:interpolator/decelerate_quad">
+    <scale
+        android:fromXScale="1.0"
+        android:toXScale="0.92"
+        android:fromYScale="1.0"
+        android:toYScale="0.92"
+        android:pivotX="50%"
+        android:pivotY="50%" />
+    <translate
+        android:fromYDelta="0"
+        android:toYDelta="3dp" />
+</set>

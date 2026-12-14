@@ -7,6 +7,8 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.OvershootInterpolator;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
@@ -323,6 +325,34 @@ public class MainActivity extends Activity implements TetrisGame.Listener {
      * 单次点击键（旋转）：按下即有视觉反馈，松手才执行，
      * 避免误触后无法取消。
      */
+    /**
+     * 按下时缩小并轻微下沉，松开时回弹。
+     * 用 ViewPropertyAnimator，不干扰背景 selector 的颜色变化。
+     */
+    private void playPressAnim(View v, boolean down) {
+        v.animate().cancel();
+        if (down) {
+            v.animate()
+                    .scaleX(0.93f).scaleY(0.93f)
+                    .translationY(dp(2))
+                    .setDuration(70)
+                    .setInterpolator(new DecelerateInterpolator())
+                    .start();
+        } else {
+            v.animate()
+                    .scaleX(1f).scaleY(1f)
+                    .translationY(0f)
+                    .setDuration(120)
+                    .setInterpolator(new OvershootInterpolator(1.6f))
+                    .start();
+        }
+    }
+
+    /** dp 转 px */
+    private float dp(float v) {
+        return v * getResources().getDisplayMetrics().density;
+    }
+
     private void bindTap(final View btn, final Runnable action) {
         btn.setOnTouchListener(new View.OnTouchListener() {
             boolean fired;
@@ -333,10 +363,12 @@ public class MainActivity extends Activity implements TetrisGame.Listener {
                     case MotionEvent.ACTION_DOWN:
                         fired = false;
                         v.setPressed(true);
+                        playPressAnim(v, true);
                         return true;
 
                     case MotionEvent.ACTION_UP:
                         v.setPressed(false);
+                        playPressAnim(v, false);
                         if (!fired && isGameplayActive()) {
                             fired = true;
                             action.run();
@@ -345,6 +377,7 @@ public class MainActivity extends Activity implements TetrisGame.Listener {
 
                     case MotionEvent.ACTION_CANCEL:
                         v.setPressed(false);
+                        playPressAnim(v, false);
                         return true;
                 }
                 return true;
@@ -364,6 +397,7 @@ public class MainActivity extends Activity implements TetrisGame.Listener {
                     case MotionEvent.ACTION_DOWN:
                         if (!isGameplayActive()) return true;
                         v.setPressed(true);
+                        playPressAnim(v, true);
                         startRepeat(action);
                         return true;
 
@@ -371,6 +405,7 @@ public class MainActivity extends Activity implements TetrisGame.Listener {
                     case MotionEvent.ACTION_CANCEL:
                         stopRepeat();
                         v.setPressed(false);
+                        playPressAnim(v, false);
                         return true;
                 }
                 return true;
