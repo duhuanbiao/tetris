@@ -277,14 +277,15 @@
             android:orientation="horizontal"
             android:gravity="center_vertical"
             android:paddingStart="25dp"
-            android:paddingEnd="25dp"
+            android:paddingEnd="137dp"
             android:paddingTop="10dp"
             android:paddingBottom="18dp">
 
-            <!-- 左侧：左 / 右 上排，下键在下方居中 -->
+            <!-- 方向键组：整行居中，与棋盘中轴对齐 -->
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:orientation="vertical"
                 android:gravity="center_horizontal">
 
@@ -315,18 +316,17 @@
                     android:contentDescription="@string/cd_down" />
             </LinearLayout>
 
-            <!-- 右侧：旋转键 -->
-            <Space
-                android:layout_width="0dp"
-                android:layout_height="1dp"
-                android:layout_weight="1" />
-
-            <ImageButton
-                android:id="@+id/btnRotate"
-                style="@style/PadKeyRotateFixed"
-                android:src="@drawable/ic_rotate"
-                android:contentDescription="@string/cd_rotate" />
         </LinearLayout>
+
+    <!-- 旋转键：独立定位在右下，不参与方向键组的居中 -->
+    <ImageButton
+        android:id="@+id/btnRotate"
+        style="@style/PadKeyRotateFixed"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="25dp"
+        android:layout_marginBottom="88dp"
+        android:src="@drawable/ic_rotate"
+        android:contentDescription="@string/cd_rotate" />
 
     <!-- ══════════ 遮罩层 ══════════ -->
     <FrameLayout
