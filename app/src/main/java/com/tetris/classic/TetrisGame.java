@@ -458,14 +458,23 @@ public class TetrisGame {
             return;
         }
 
-        // 从下往上删，避免索引错位
-        Collections.sort(clearingRows);
-        for (int i = clearingRows.size() - 1; i >= 0; i--) {
-            int row = clearingRows.get(i);
-            for (int y = row; y > 0; y--) {
-                System.arraycopy(grid[y - 1], 0, grid[y], 0, COLS);
+        // 生成新棋盘：未被消除的行保持相对顺序自上而下排列，
+        // 消除几行就在顶部补几个空行——等价于下方方块整体下移。
+        // 必须写到新数组再拷回，避免行引用别名导致数据互相覆盖。
+        int[][] next = new int[ROWS][COLS];
+        for (int y = 0; y < ROWS; y++) {
+            for (int x = 0; x < COLS; x++) next[y][x] = -1;
+        }
+        int writeRow = n;                       // 顶部留 n 个空行
+        for (int y = 0; y < ROWS; y++) {
+            if (clearingRows.contains(y)) continue;
+            if (writeRow < ROWS) {
+                System.arraycopy(grid[y], 0, next[writeRow], 0, COLS);
+                writeRow++;
             }
-            for (int x = 0; x < COLS; x++) grid[0][x] = -1;
+        }
+        for (int y = 0; y < ROWS; y++) {
+            System.arraycopy(next[y], 0, grid[y], 0, COLS);
         }
 
         int[] base = {0, 100, 300, 500, 800};
