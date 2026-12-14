@@ -30,7 +30,6 @@ public class MainActivity extends Activity implements TetrisGame.Listener {
     private TextView lineText;
     private TextView gamesText;
     private TextView bestText;
-    private TextView bestRailText;
     private TextView speedPillText;
 
     private View pauseOverlay;
@@ -149,7 +148,6 @@ public class MainActivity extends Activity implements TetrisGame.Listener {
         lineText = findViewById(R.id.lineText);
         gamesText = findViewById(R.id.gamesText);
         bestText = findViewById(R.id.bestText);
-        bestRailText = findViewById(R.id.bestRailText);
         speedPillText = findViewById(R.id.speedPillText);
 
         pauseOverlay = findViewById(R.id.pauseOverlay);
@@ -605,7 +603,6 @@ public class MainActivity extends Activity implements TetrisGame.Listener {
         gamesText.setText(String.valueOf(game.plays));
         int live = Math.max(game.best, game.score);
         bestText.setText(fmt(live));
-        bestRailText.setText(fmt(live));
         speedPillText.setText(String.valueOf(game.speed));
     }
 
