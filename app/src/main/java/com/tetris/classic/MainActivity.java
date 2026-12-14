@@ -636,8 +636,8 @@ public class MainActivity extends Activity implements TetrisGame.Listener {
         scoreText.setText(fmt(game.score));
         lineText.setText(String.valueOf(game.lines));
         gamesText.setText(String.valueOf(game.plays));
-        int live = Math.max(game.best, game.score);
-        bestText.setText(fmt(live));
+        // 历史最高分：只显示存档里的纪录，不受当前局分数影响
+        bestText.setText(fmt(game.best));
         speedPillText.setText(String.valueOf(game.speed));
     }
 

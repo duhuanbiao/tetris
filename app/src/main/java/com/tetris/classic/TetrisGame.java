@@ -500,19 +500,25 @@ public class TetrisGame {
     }
 
     /**
-     * 加分并实时刷新最高分。
-     * best 必须跟着分数走，否则中途退出游戏时存档里 best 仍是旧值，
-     * 重启后历史最高分就丢了。
+     * 加分。best 是「历史最高分」，只在本局结算或存档时通过
+     * commitBest() 更新，不跟着当前分实时变化。
      */
     private void addScore(int delta) {
         if (delta <= 0) return;
         score += delta;
+    }
+
+    /**
+     * 把本局得分计入历史最高分（仅当刷新纪录时）。
+     * 游戏结束和中途存档都会调用，保证退出不丢纪录。
+     */
+    public void commitBest() {
         if (score > best) best = score;
     }
 
     private void gameOver() {
         mode = MODE_OVER;
-        if (score > best) best = score;
+        commitBest();
         if (listener != null) listener.onGameOver();
     }
 
@@ -562,6 +568,7 @@ public class TetrisGame {
     }
 
     public void savePrefs(Context ctx) {
+        commitBest();   // 存档前结算，中途退出也能保住纪录
         SharedPreferences sp = ctx.getSharedPreferences(PREF, Context.MODE_PRIVATE);
         sp.edit()
                 .putInt("best", best)
