@@ -655,6 +655,8 @@ public class MainActivity extends Activity implements TetrisGame.Listener {
     @Override
     public void onClear(int rows, int gain) {
         SoundManager.get().playClear(rows);
+        // 即时落盘：消行是最高分的主要增长点，避免异常退出丢分
+        if (game != null) game.savePrefs(this);
     }
 
     @Override
@@ -674,6 +676,7 @@ public class MainActivity extends Activity implements TetrisGame.Listener {
     protected void onPause() {
         super.onPause();
         stopLoop();
+        if (game == null) return;
         if (game.mode == TetrisGame.MODE_PLAYING || game.mode == TetrisGame.MODE_CLEARING) {
             game.setMode(TetrisGame.MODE_PAUSED);
             showPauseOverlay();
@@ -691,6 +694,6 @@ public class MainActivity extends Activity implements TetrisGame.Listener {
     protected void onDestroy() {
         super.onDestroy();
         stopLoop();
-        game.savePrefs(this);
+        if (game != null) game.savePrefs(this);
     }
 }

@@ -323,7 +323,7 @@ public class TetrisGame {
     public boolean softDrop() {
         if (mode != MODE_PLAYING || piece == null) return false;
         if (move(0, 1)) {
-            score += Math.max(1, Math.round(speed / 4f));
+            addScore(Math.max(1, Math.round(speed / 4f)));
             return true;
         } else {
             lockTimer = 999;
@@ -348,7 +348,7 @@ public class TetrisGame {
         if (dropped > 0) {
             // 每格至少 1 分，速度档位提供额外倍率（1 档 1 分/格，15 档约 3 分/格）
             int perCell = Math.max(1, Math.round(speed / 5f));
-            score += dropped * perCell;
+            addScore(dropped * perCell);
         }
         lockTimer = 999;
         lockPiece();
@@ -405,7 +405,7 @@ public class TetrisGame {
         if (mode != MODE_PLAYING || piece == null) return;
         int gy = ghostY();
         int dropped = gy - piece.y;
-        score += dropped * Math.max(1, Math.round(speed / 4f));
+        addScore(dropped * Math.max(1, Math.round(speed / 4f)));
         piece.y = gy;
         lockPiece();
     }
@@ -487,7 +487,7 @@ public class TetrisGame {
         combo++;
         if (combo > 0) gain += Math.round(50 * combo * mult);
 
-        score += gain;
+        addScore(gain);
         lastGain = gain;
         lines += n;
 
@@ -497,6 +497,17 @@ public class TetrisGame {
         if (spawn()) {
             // ok
         }
+    }
+
+    /**
+     * 加分并实时刷新最高分。
+     * best 必须跟着分数走，否则中途退出游戏时存档里 best 仍是旧值，
+     * 重启后历史最高分就丢了。
+     */
+    private void addScore(int delta) {
+        if (delta <= 0) return;
+        score += delta;
+        if (score > best) best = score;
     }
 
     private void gameOver() {
@@ -558,6 +569,6 @@ public class TetrisGame {
                 .putInt("speed", speed)
                 .putBoolean("sfx", SoundManager.get().isSfxEnabled())
                 .putBoolean("haptic", SoundManager.get().isHapticEnabled())
-                .apply();
+                .commit();
     }
 }
