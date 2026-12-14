@@ -111,12 +111,12 @@
 
     <!-- 旋转键：固定正方，保证正圆 -->
     <style name="PadKeyRotateFixed">
-        <item name="android:layout_width">88dp</item>
-        <item name="android:layout_height">88dp</item>
+        <item name="android:layout_width">100dp</item>
+        <item name="android:layout_height">100dp</item>
         <item name="android:layout_gravity">center_vertical</item>
         <item name="android:background">@drawable/bg_pad_key</item>
         <item name="android:scaleType">centerInside</item>
-        <item name="android:padding">18dp</item>
+        <item name="android:padding">20dp</item>
     </style>
 
 </resources>
