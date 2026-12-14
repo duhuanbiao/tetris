@@ -79,16 +79,16 @@
         <item name="android:layout_height">80dp</item>
         <item name="android:background">@drawable/bg_pad_key</item>
         <item name="android:scaleType">centerInside</item>
-        <item name="android:padding">11dp</item>
+        <item name="android:padding">13dp</item>
     </style>
 
     <!-- 左右方向键：大圆 -->
     <style name="PadKeyCircleBig">
-        <item name="android:layout_width">88dp</item>
-        <item name="android:layout_height">88dp</item>
+        <item name="android:layout_width">98dp</item>
+        <item name="android:layout_height">98dp</item>
         <item name="android:background">@drawable/bg_pad_key</item>
         <item name="android:scaleType">centerInside</item>
-        <item name="android:padding">11dp</item>
+        <item name="android:padding">13dp</item>
     </style>
 
     <!-- 向下键：略小，与左右键构成椭圆轮廓 -->

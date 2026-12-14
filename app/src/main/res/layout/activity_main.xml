@@ -271,8 +271,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="224dp"
-                    android:layout_height="132dp"
+                    android:layout_width="236dp"
+                    android:layout_height="142dp"
                     android:layout_gravity="center_horizontal">
 
                     <ImageButton
