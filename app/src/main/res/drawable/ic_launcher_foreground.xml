@@ -1,14 +1,45 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp" android:height="108dp"
-    android:viewportWidth="108" android:viewportHeight="108">
-    <!-- 用 T 型方块做图标：三个黑块 -->
-    <path android:pathData="M42,38 h24 v24 h-24 z" android:fillColor="#FF1A1A1A" />
-    <path android:pathData="M18,62 h24 v24 h-24 z" android:fillColor="#FF1A1A1A" />
-    <path android:pathData="M42,62 h24 v24 h-24 z" android:fillColor="#FF1A1A1A" />
-    <path android:pathData="M66,62 h24 v24 h-24 z" android:fillColor="#FF1A1A1A" />
-    <!-- 高光边 -->
-    <path android:pathData="M42,38 h24 v2.5 h-24 z" android:fillColor="#FF5C5C5C" />
-    <path android:pathData="M18,62 h24 v2.5 h-24 z" android:fillColor="#FF5C5C5C" />
-    <path android:pathData="M42,62 h24 v2.5 h-24 z" android:fillColor="#FF5C5C5C" />
-    <path android:pathData="M66,62 h24 v2.5 h-24 z" android:fillColor="#FF5C5C5C" />
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 5x5 网格，格子 13.2，含 1.2 间隙；左边距 20.4，上边距 20.4 -->
+
+    <!-- ===== 第4行（最底）===== -->
+    <path android:pathData="M20.4,73.2 h12 v12 h-12 z" android:fillColor="#22C55E" />
+    <path android:pathData="M20.4,73.2 h12 v2.2 h-12 z" android:fillColor="#4ADE80" />
+    <path android:pathData="M33.6,73.2 h12 v12 h-12 z" android:fillColor="#EF4444" />
+    <path android:pathData="M33.6,73.2 h12 v2.2 h-12 z" android:fillColor="#F87171" />
+    <path android:pathData="M46.8,73.2 h12 v12 h-12 z" android:fillColor="#06B6D4" />
+    <path android:pathData="M46.8,73.2 h12 v2.2 h-12 z" android:fillColor="#22D3EE" />
+    <path android:pathData="M60,73.2 h12 v12 h-12 z" android:fillColor="#EAB308" />
+    <path android:pathData="M60,73.2 h12 v2.2 h-12 z" android:fillColor="#FDE047" />
+    <path android:pathData="M73.2,73.2 h12 v12 h-12 z" android:fillColor="#EC4899" />
+    <path android:pathData="M73.2,73.2 h12 v2.2 h-12 z" android:fillColor="#F9A8D4" />
+
+    <!-- ===== 第3行 ===== -->
+    <path android:pathData="M20.4,59.6 h12 v12 h-12 z" android:fillColor="#A855F7" />
+    <path android:pathData="M20.4,59.6 h12 v2.2 h-12 z" android:fillColor="#C084FC" />
+    <path android:pathData="M33.6,59.6 h12 v12 h-12 z" android:fillColor="#F97316" />
+    <path android:pathData="M33.6,59.6 h12 v2.2 h-12 z" android:fillColor="#FB923C" />
+    <!-- 中间留空 -->
+    <path android:pathData="M60,59.6 h12 v12 h-12 z" android:fillColor="#22C55E" />
+    <path android:pathData="M60,59.6 h12 v2.2 h-12 z" android:fillColor="#4ADE80" />
+    <path android:pathData="M73.2,59.6 h12 v12 h-12 z" android:fillColor="#06B6D4" />
+    <path android:pathData="M73.2,59.6 h12 v2.2 h-12 z" android:fillColor="#22D3EE" />
+
+    <!-- ===== 第2行 ===== -->
+    <path android:pathData="M33.6,46 h12 v12 h-12 z" android:fillColor="#EAB308" />
+    <path android:pathData="M33.6,46 h12 v2.2 h-12 z" android:fillColor="#FDE047" />
+    <path android:pathData="M46.8,46 h12 v12 h-12 z" android:fillColor="#A855F7" />
+    <path android:pathData="M46.8,46 h12 v2.2 h-12 z" android:fillColor="#C084FC" />
+    <path android:pathData="M60,46 h12 v12 h-12 z" android:fillColor="#EF4444" />
+    <path android:pathData="M60,46 h12 v2.2 h-12 z" android:fillColor="#F87171" />
+
+    <!-- ===== 第1行：下落的青色方块 ===== -->
+    <path android:pathData="M46.8,32.4 h12 v12 h-12 z" android:fillColor="#22D3EE" />
+    <path android:pathData="M46.8,32.4 h12 v2.4 h-12 z" android:fillColor="#A5F3FC" />
+    <path android:pathData="M60,32.4 h12 v12 h-12 z" android:fillColor="#22D3EE" />
+    <path android:pathData="M60,32.4 h12 v2.4 h-12 z" android:fillColor="#A5F3FC" />
 </vector>
