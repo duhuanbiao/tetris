@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 十字方向键底盘：一个大圆，三个方向键嵌在其中 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#1A5EC8F0" />
+        </shape>
+    </item>
+    <item android:bottom="2dp" android:left="2dp" android:right="2dp" android:top="2dp">
+        <shape android:shape="oval">
+            <gradient
+                android:startColor="#1E2A3C"
+                android:centerColor="#161F2E"
+                android:endColor="#101722"
+                android:angle="270" />
+            <stroke android:width="1.5dp" android:color="#6B5EC8F0" />
+        </shape>
+    </item>
+</layer-list>

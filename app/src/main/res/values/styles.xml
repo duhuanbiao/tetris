@@ -72,6 +72,25 @@
         <item name="android:padding">10dp</item>
     </style>
 
+    <!-- 变换键：圆形，与方向键呼应 -->
+    <style name="PadKeyRotateCircle">
+        <item name="android:layout_width">96dp</item>
+        <item name="android:layout_height">96dp</item>
+        <item name="android:layout_gravity">center_vertical</item>
+        <item name="android:background">@drawable/bg_pad_key</item>
+        <item name="android:scaleType">centerInside</item>
+        <item name="android:padding">20dp</item>
+    </style>
+
+    <!-- 圆形方向键内的按键 -->
+    <style name="DpadKey">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">@drawable/bg_dpad_key</item>
+        <item name="android:scaleType">centerInside</item>
+        <item name="android:padding">7dp</item>
+    </style>
+
     <!-- 中间叠放的小圆键：下键 / 旋转键 -->
     <style name="PadKeyCircleSmall">
         <item name="android:layout_width">64dp</item>

@@ -9,7 +9,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:paddingBottom="136dp">
+        android:paddingBottom="150dp">
 
         <!-- 顶部：分数 + 工具按钮 -->
         <LinearLayout
@@ -278,52 +278,47 @@
         android:gravity="center_vertical"
         android:paddingStart="14dp"
         android:paddingEnd="14dp"
-        android:paddingTop="8dp"
-        android:paddingBottom="22dp">
+        android:paddingTop="14dp"
+        android:paddingBottom="14dp">
 
-        <!-- 左侧：左右两个圆键 -->
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+        <!-- 圆形方向键：左 / 下 / 右 收在一个圆盘内 -->
+        <FrameLayout
+            android:layout_width="144dp"
+            android:layout_height="144dp"
+            android:background="@drawable/bg_dpad_normal">
 
             <ImageButton
                 android:id="@+id/btnLeft"
-                style="@style/PadKeyCircle"
+                style="@style/DpadKey"
+                android:layout_gravity="start|center_vertical"
+                android:layout_marginStart="12dp"
                 android:src="@drawable/ic_arrow_left"
                 android:contentDescription="@string/cd_left" />
 
             <ImageButton
-                android:id="@+id/btnRight"
-                style="@style/PadKeyCircle"
-                android:layout_marginStart="10dp"
-                android:src="@drawable/ic_arrow_right"
-                android:contentDescription="@string/cd_right" />
-        </LinearLayout>
-
-        <!-- 右侧：向下键在上，变换键在下（保持最右原位置） -->
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:orientation="vertical"
-            android:gravity="center_horizontal">
-
-            <ImageButton
                 android:id="@+id/btnDown"
-                style="@style/PadKeyCircleSmall"
+                style="@style/DpadKey"
+                android:layout_gravity="center_horizontal|bottom"
+                android:layout_marginBottom="16dp"
                 android:src="@drawable/ic_arrow_down"
                 android:contentDescription="@string/cd_down" />
 
             <ImageButton
-                android:id="@+id/btnRotate"
-                style="@style/PadKeyCircleSmall"
-                android:layout_marginTop="6dp"
-                android:src="@drawable/ic_rotate"
-                android:contentDescription="@string/cd_rotate" />
-        </LinearLayout>
+                android:id="@+id/btnRight"
+                style="@style/DpadKey"
+                android:layout_gravity="end|center_vertical"
+                android:layout_marginEnd="12dp"
+                android:src="@drawable/ic_arrow_right"
+                android:contentDescription="@string/cd_right" />
+        </FrameLayout>
+
+        <!-- 变换键：保持右侧 -->
+        <ImageButton
+            android:id="@+id/btnRotate"
+            style="@style/PadKeyRotateCircle"
+            android:layout_marginStart="12dp"
+            android:src="@drawable/ic_rotate"
+            android:contentDescription="@string/cd_rotate" />
     </LinearLayout>
 
     <!-- ══════════ 遮罩层 ══════════ -->
