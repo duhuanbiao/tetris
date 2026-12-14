@@ -8,7 +8,8 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:paddingBottom="136dp">
 
         <!-- 顶部：分数 + 工具按钮 -->
         <LinearLayout
@@ -174,6 +175,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
+            android:minHeight="0dp"
             android:orientation="horizontal"
             android:gravity="center_vertical|start"
             android:paddingStart="18dp"
@@ -212,7 +214,7 @@
                     android:orientation="vertical"
                     android:gravity="center_horizontal"
                     android:paddingTop="12dp"
-                    android:paddingBottom="12dp">
+                    android:paddingBottom="22dp">
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -264,57 +266,61 @@
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>
+    </LinearLayout>
 
-        <!-- ── 底部按钮 ── -->
+
+
+<LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="22dp">
+
+        <!-- 左侧：左右两个圆键 -->
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:orientation="horizontal"
-            android:paddingStart="18dp"
-            android:paddingEnd="18dp"
-            android:paddingTop="6dp"
-            android:paddingBottom="8dp">
+            android:gravity="center_vertical">
 
-            <!-- 左 / 右 / 下 组成大方块组 -->
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="115dp"
-                android:layout_weight="3"
-                android:orientation="vertical">
+            <ImageButton
+                android:id="@+id/btnLeft"
+                style="@style/PadKeyCircle"
+                android:src="@drawable/ic_arrow_left"
+                android:contentDescription="@string/cd_left" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
-                    android:orientation="horizontal">
+            <ImageButton
+                android:id="@+id/btnRight"
+                style="@style/PadKeyCircle"
+                android:layout_marginStart="10dp"
+                android:src="@drawable/ic_arrow_right"
+                android:contentDescription="@string/cd_right" />
+        </LinearLayout>
 
-                    <ImageButton
-                        android:id="@+id/btnLeft"
-                        style="@style/PadKey"
-                        android:src="@drawable/ic_arrow_left"
-                        android:contentDescription="@string/cd_left" />
+        <!-- 右侧：向下键在上，变换键在下（保持最右原位置） -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
 
-                    <ImageButton
-                        android:id="@+id/btnRight"
-                        style="@style/PadKey"
-                        android:layout_marginStart="6dp"
-                        android:src="@drawable/ic_arrow_right"
-                        android:contentDescription="@string/cd_right" />
-                </LinearLayout>
+            <ImageButton
+                android:id="@+id/btnDown"
+                style="@style/PadKeyCircleSmall"
+                android:src="@drawable/ic_arrow_down"
+                android:contentDescription="@string/cd_down" />
 
-                <ImageButton
-                    android:id="@+id/btnDown"
-                    style="@style/PadKeyBelow"
-                    android:layout_marginTop="6dp"
-                    android:src="@drawable/ic_arrow_down"
-                    android:contentDescription="@string/cd_down" />
-            </LinearLayout>
-
-            <!-- 旋转 -->
             <ImageButton
                 android:id="@+id/btnRotate"
-                style="@style/PadKeyRotate"
-                android:layout_marginStart="6dp"
+                style="@style/PadKeyCircleSmall"
+                android:layout_marginTop="6dp"
                 android:src="@drawable/ic_rotate"
                 android:contentDescription="@string/cd_rotate" />
         </LinearLayout>
@@ -388,7 +394,7 @@
                 android:paddingStart="18dp"
                 android:paddingEnd="18dp"
                 android:paddingTop="14dp"
-                android:paddingBottom="12dp">
+                android:paddingBottom="22dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"

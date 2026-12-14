@@ -63,14 +63,32 @@
         <item name="android:padding">0dp</item>
     </style>
 
-    <!-- 旋转大键：右侧一列 -->
-    <style name="PadKeyRotate">
-        <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">match_parent</item>
-        <item name="android:layout_weight">2</item>
+    <!-- 方向键：圆形大键，固定正方尺寸便于拇指按压 -->
+    <style name="PadKeyCircle">
+        <item name="android:layout_width">76dp</item>
+        <item name="android:layout_height">76dp</item>
         <item name="android:background">@drawable/bg_pad_key</item>
         <item name="android:scaleType">centerInside</item>
-        <item name="android:padding">0dp</item>
+        <item name="android:padding">10dp</item>
+    </style>
+
+    <!-- 中间叠放的小圆键：下键 / 旋转键 -->
+    <style name="PadKeyCircleSmall">
+        <item name="android:layout_width">64dp</item>
+        <item name="android:layout_height">64dp</item>
+        <item name="android:background">@drawable/bg_pad_key</item>
+        <item name="android:scaleType">centerInside</item>
+        <item name="android:padding">8dp</item>
+    </style>
+
+    <!-- 旋转大键：右侧，与方向键同高 -->
+    <style name="PadKeyRotate">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">76dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_rotate_key</item>
+        <item name="android:scaleType">centerInside</item>
+        <item name="android:padding">20dp</item>
     </style>
 
 </resources>

@@ -1,18 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 方向键：深色玻璃质感，青蓝描边 -->
+<!-- 方向键：深色玻璃圆形按键 -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 外圈微光 -->
     <item>
-        <shape android:shape="rectangle">
-            <solid android:color="#0DFFFFFF" />
-            <corners android:radius="18dp" />
-            <stroke android:width="1.5dp" android:color="#4D5EC8F0" />
+        <shape android:shape="oval">
+            <solid android:color="#1F5EC8F0" />
         </shape>
     </item>
+    <!-- 主体 -->
     <item android:bottom="3dp" android:left="3dp" android:right="3dp" android:top="3dp">
-        <shape android:shape="rectangle">
-            <gradient android:startColor="#1F3A5A80" android:endColor="#0D16233A"
+        <shape android:shape="oval">
+            <gradient
+                android:startColor="#26374F"
+                android:centerColor="#1B2738"
+                android:endColor="#141D2C"
                 android:angle="270" />
-            <corners android:radius="16dp" />
+            <stroke android:width="2dp" android:color="#805EC8F0" />
         </shape>
     </item>
 </layer-list>

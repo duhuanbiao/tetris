@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 按下：青蓝发光 -->
+<!-- 按下：青色发光 -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
-        <shape android:shape="rectangle">
-            <solid android:color="#3D5EC8F0" />
-            <corners android:radius="18dp" />
-            <stroke android:width="2dp" android:color="#CC5EC8F0" />
+        <shape android:shape="oval">
+            <solid android:color="#5EC8F0" />
+        </shape>
+    </item>
+    <item android:bottom="2dp" android:left="2dp" android:right="2dp" android:top="2dp">
+        <shape android:shape="oval">
+            <solid android:color="#3A8FB5" />
         </shape>
     </item>
 </layer-list>
