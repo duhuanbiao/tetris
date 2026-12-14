@@ -9,7 +9,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:paddingBottom="168dp">
+        android:paddingBottom="186dp">
 
         <!-- 顶部：分数 + 工具按钮 -->
         <LinearLayout
@@ -272,14 +272,14 @@
         <!-- ── 底部按钮：左/右在上，下键居中横跨，旋转在右 ── -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="186dp"
             android:layout_gravity="bottom"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
+            android:paddingStart="25dp"
+            android:paddingEnd="25dp"
             android:paddingTop="10dp"
-            android:paddingBottom="12dp">
+            android:paddingBottom="18dp">
 
             <!-- 左侧：左 / 右 上排，下键在下方居中 -->
             <LinearLayout
@@ -309,8 +309,8 @@
 
                 <ImageButton
                     android:id="@+id/btnDown"
-                    style="@style/PadKeyCircleFixed"
-                    android:layout_marginTop="10dp"
+                    style="@style/PadKeyDownSmall"
+                    android:layout_marginTop="8dp"
                     android:src="@drawable/ic_arrow_down"
                     android:contentDescription="@string/cd_down" />
             </LinearLayout>
